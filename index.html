@@ -1,1 +1,92 @@
-<!doctype html><meta charset="utf-8"><title>Personal Tesla controller</title><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:16px system-ui;max-width:32rem;margin:3rem auto;padding:0 1rem"><h1>Personal Tesla controller</h1><p>Private app for one owner's own vehicles.</p></body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sgour.com · Personal vehicle controller</title>
+<meta name="description" content="A private, single-owner app that connects to the owner's own car through the Tesla Fleet API.">
+<meta name="theme-color" content="#0b0d10">
+<style>
+:root{--bg:#0b0d10;--panel:#14171c;--line:#232830;--text:#e8eaed;--muted:#9aa3ad;--accent:#3e8bff;--ok:#3ccf91}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 70% -10%,#1a2333 0%,transparent 60%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+header{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 0}
+.brand{font-weight:650;letter-spacing:.02em}
+.brand span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;margin-left:1.25rem;font-size:.95rem}
+nav a:hover{color:var(--text)}
+.hero{padding:4.5rem 0 3.5rem}
+.pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:.3rem .8rem;font-size:.85rem;color:var(--muted)}
+.dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(60,207,145,.15)}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;margin:1.25rem 0 1rem;letter-spacing:-.02em}
+.lead{font-size:1.15rem;color:var(--muted);max-width:40rem;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin:1rem 0 3rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
+.card h3{margin:.6rem 0 .4rem;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.icon{width:2.2rem;height:2.2rem;border-radius:10px;display:grid;place-items:center;background:rgba(62,139,255,.12);color:var(--accent)}
+.icon svg{width:1.2rem;height:1.2rem}
+h2{font-size:1.4rem;margin:3rem 0 .5rem}
+section p,section li{color:var(--muted)}
+section ul{padding-left:1.2rem}
+.note{border-left:3px solid var(--accent);background:var(--panel);padding:1rem 1.2rem;border-radius:0 10px 10px 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:4rem;padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">sgour<span>.</span>com</div>
+    <nav><a href="#how">How it works</a><a href="#privacy">Privacy</a></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="pill"><span class="dot"></span>Private app · single owner</span>
+      <h1>A personal controller for<br>one owner's car.</h1>
+      <p class="lead">A small, self-hosted app that reads trip and charging data from the owner's own vehicle through the Tesla Fleet API, and sends the occasional command. It isn't a public service and doesn't take sign-ups.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+        <h3>Streaming telemetry</h3>
+        <p>The car streams data to the owner's own server instead of being polled, as Tesla recommends.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3>Trip &amp; charge log</h3>
+        <p>Keeps an exact log of drives and charging sessions, plus nightly checks on tires, locks and battery.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3>Signed commands</h3>
+        <p>Vehicle commands are signed with a key paired to the car, so only this app's key is accepted.</p>
+      </div>
+    </div>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <ul>
+        <li>The owner signs in with Tesla once; the app stores its access token on the owner's own hardware.</li>
+        <li>The car sends telemetry to <code>telemetry.sgour.com</code>, a server run by the owner.</li>
+        <li>The app's public key is published at <a href="/.well-known/appspecific/com.tesla.3p.public-key.pem" style="color:var(--accent)">the standard Tesla path</a>.</li>
+      </ul>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy</h2>
+      <p class="note">This app only accesses vehicles on the owner's own Tesla account. Data stays on the owner's devices and server. It isn't sold, shared or used for advertising. No other users' data is collected.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 sgour.com · Not affiliated with or endorsed by Tesla, Inc.</span>
+    <span>Personal project</span>
+  </footer>
+</div>
+</body>
+</html>
